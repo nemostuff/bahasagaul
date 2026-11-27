@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bahasagaul"
+version = "0.1.0"
+description = "Penerjemah bahasa gaul Indonesia berbasis kamus, tanpa internet"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+gaul = "bahasagaul.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.4", "ruff>=0.11"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bahasagaul"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
